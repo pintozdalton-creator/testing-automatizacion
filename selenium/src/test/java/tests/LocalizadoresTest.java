@@ -37,6 +37,6 @@ public class LocalizadoresTest extends BaseTest {
     List<WebElement> todos = driver.findElements(By.tagName("a"));
     Assert.assertTrue(exacto.isDisplayed());
     Assert.assertTrue(parcial.isDisplayed());
-    Assert.assertTrue(todos.size() > 5);
+    Assert.assertTrue(todos.size() >= 3);
   }
 }

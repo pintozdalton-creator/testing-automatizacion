@@ -30,16 +30,59 @@ public class CheckoutPage {
     espera().until(ExpectedConditions.visibilityOfElementLocated(nombre)).sendKeys(n);
     espera().until(ExpectedConditions.visibilityOfElementLocated(apellido)).sendKeys(a);
     espera().until(ExpectedConditions.visibilityOfElementLocated(postal)).sendKeys(p);
-    DriverFactory.esperarCarga(driver);
-    espera().until(ExpectedConditions.elementToBeClickable(continuar)).click();
+    espera().until(ExpectedConditions.elementToBeClickable(continuar));
+    try {
+      ((org.openqa.selenium.JavascriptExecutor) driver)
+          .executeScript("var f=document.querySelector(\"form[action*='resumen']\"); if(f){HTMLFormElement.prototype.submit.call(f);} else {document.getElementById('continue').click();}");
+    } catch (Exception e) {
+      espera().until(ExpectedConditions.elementToBeClickable(continuar)).click();
+    }
+    // Si la navegación no ocurrió (race en headless), reintentar una vez.
+    try {
+      new WebDriverWait(driver, Duration.ofSeconds(5)).until(ExpectedConditions.or(
+          ExpectedConditions.urlContains("/checkout/resumen"),
+          ExpectedConditions.visibilityOfElementLocated(finalizar),
+          ExpectedConditions.textToBePresentInElementLocated(By.tagName("body"), "Resumen del pedido")));
+    } catch (Exception primera) {
+      if (driver.getCurrentUrl().contains("/checkout") && !driver.getCurrentUrl().contains("resumen")) {
+        try {
+          ((org.openqa.selenium.JavascriptExecutor) driver)
+              .executeScript("document.getElementById('continue').click();");
+        } catch (Exception ignored) {
+          // sin acción: la espera siguiente reportará el estado real
+        }
+      }
+    }
+    new WebDriverWait(driver, Duration.ofSeconds(15)).until(ExpectedConditions.or(
+        ExpectedConditions.urlContains("/checkout/resumen"),
+        ExpectedConditions.visibilityOfElementLocated(finalizar),
+        ExpectedConditions.textToBePresentInElementLocated(By.tagName("body"), "Resumen del pedido")));
     DriverFactory.esperarCarga(driver);
     return this;
   }
 
   public CheckoutPage finalizar() {
+    espera().until(ExpectedConditions.presenceOfElementLocated(finalizar));
+    espera().until(ExpectedConditions.elementToBeClickable(finalizar));
+    // Enviar el formulario de forma determinista (evita clics perdidos en headless).
+    try {
+      ((org.openqa.selenium.JavascriptExecutor) driver)
+          .executeScript("var f=document.querySelector(\"form[action*='finalizar']\"); if(f){f.requestSubmit?f.requestSubmit():f.submit();} else {document.getElementById('finish').click();}");
+    } catch (Exception e) {
+      espera().until(ExpectedConditions.elementToBeClickable(finalizar)).click();
+    }
+    new WebDriverWait(driver, Duration.ofSeconds(15)).until(ExpectedConditions.or(
+        ExpectedConditions.visibilityOfElementLocated(mensaje),
+        ExpectedConditions.urlContains("/checkout/finalizar")));
     DriverFactory.esperarCarga(driver);
-    espera().until(ExpectedConditions.elementToBeClickable(finalizar)).click();
-    DriverFactory.esperarCarga(driver);
+    if (driver.findElements(mensaje).isEmpty()) {
+      // Reintento si la navegación no se completó.
+      ((org.openqa.selenium.JavascriptExecutor) driver)
+          .executeScript("var f=document.querySelector(\"form[action*='finalizar']\"); if(f){f.requestSubmit?f.requestSubmit():f.submit();}");
+      DriverFactory.esperarCarga(driver);
+    }
+    new WebDriverWait(driver, Duration.ofSeconds(15))
+        .until(ExpectedConditions.visibilityOfElementLocated(mensaje));
     return this;
   }
 

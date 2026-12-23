@@ -31,7 +31,9 @@ public class LoginPage {
 
   /** Envía el formulario y espera a que termine la navegación (éxito o error). */
   public InventoryPage login(String user, String pass) {
+    driver.findElement(usuario).clear();
     driver.findElement(usuario).sendKeys(user);
+    driver.findElement(clave).clear();
     driver.findElement(clave).sendKeys(pass);
     DriverFactory.esperarCarga(driver);
     driver.findElement(boton).click();
@@ -39,12 +41,17 @@ public class LoginPage {
     Wait<WebDriver> espera = new FluentWait<>(driver)
         .withTimeout(Duration.ofSeconds(10))
         .pollingEvery(Duration.ofMillis(100))
-        .ignoring(NoSuchElementException.class);
-    espera.until(d -> d.findElement(titulo).isDisplayed() || d.findElement(error).isDisplayed());
+        .ignoring(Exception.class);
+    espera.until(d -> {
+      boolean hayTitulo = !d.findElements(titulo).isEmpty() && d.findElement(titulo).isDisplayed();
+      boolean hayError = !d.findElements(error).isEmpty() && d.findElement(error).isDisplayed();
+      return hayTitulo || hayError;
+    });
     return new InventoryPage(driver);
   }
 
   public String getError() {
-    return driver.findElement(error).getText();
+    return new org.openqa.selenium.support.ui.WebDriverWait(driver, Duration.ofSeconds(10))
+        .until(org.openqa.selenium.support.ui.ExpectedConditions.visibilityOfElementLocated(error)).getText();
   }
 }

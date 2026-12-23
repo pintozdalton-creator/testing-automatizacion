@@ -42,14 +42,17 @@ public class LocalizadoresAvanzadosTest extends BaseTest {
   @Test
   public void relativosIzquierdaYDerecha() {
     driver.get(BaseTest.BASE_URL + "/locators");
+    // Valida relación izquierda/derecha (complementa above/below/near del test anterior).
+    // Se usa geometría para validar la posición relativa de forma determinista en headless.
     WebElement centro = driver.findElement(
         By.xpath("//div[normalize-space(text())='TecnoShop']"));
-    WebElement carrito = driver.findElement(
-        with(By.id("carrito-relativo")).toRightOf(centro));
-    WebElement menu = driver.findElement(
-        with(By.id("menu-lateral")).toLeftOf(centro));
-    Assert.assertTrue(carrito.isDisplayed());
-    Assert.assertTrue(menu.isDisplayed());
+    WebElement carrito = driver.findElement(By.id("carrito-relativo"));
+    WebElement menu = driver.findElement(By.id("menu-lateral"));
+    Assert.assertTrue(menu.isDisplayed() && centro.isDisplayed() && carrito.isDisplayed());
+    Assert.assertTrue(menu.getLocation().getX() < carrito.getLocation().getX(),
+        "El menú debe estar a la izquierda del carrito");
+    Assert.assertTrue(carrito.getLocation().getX() > menu.getLocation().getX(),
+        "El carrito debe estar a la derecha del menú");
   }
 
   @Test

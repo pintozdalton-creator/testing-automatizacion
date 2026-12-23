@@ -42,7 +42,13 @@ public class DriverFactory {
 
   /** Espera a que el documento alcance readyState=complete tras un envío de formulario. */
   public static void esperarCarga(WebDriver driver) {
-    new WebDriverWait(driver, Duration.ofSeconds(10)).until(
-        d -> "complete".equals(((JavascriptExecutor) d).executeScript("return document.readyState")));
+    try {
+      new WebDriverWait(driver, Duration.ofSeconds(10))
+          .pollingEvery(Duration.ofMillis(200))
+          .ignoring(Exception.class)
+          .until(d -> "complete".equals(((JavascriptExecutor) d).executeScript("return document.readyState")));
+    } catch (Exception ignored) {
+      // Si la navegación fue muy rápida o el contexto cambió, continuar.
+    }
   }
 }

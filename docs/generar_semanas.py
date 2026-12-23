@@ -622,7 +622,7 @@ Credenciales de prueba: `standard_user / secret_sauce` (válido), `locked_out_us
 
 ```text
 python server.py --port 8765
-# En el panel http://127.0.0.1:8765 → "Ejecutar todas las suites" (POST /api/run {"suite":"all"})
+# En el panel http://127.0.0.1:8765 → "Ejecutar todas las suites" (POST /api/run {{"suite":"all"}})
 python semana-02-casos-de-prueba/generar_documentacion.py
 python docs/generar_semanas.py
 python runners/run_semana2.py --run-dir evidence/runs/<id>

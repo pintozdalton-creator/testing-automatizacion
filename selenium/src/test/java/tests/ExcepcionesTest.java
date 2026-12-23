@@ -50,6 +50,8 @@ public class ExcepcionesTest extends BaseTest {
   public void recuperacionConReintento() {
     driver.get(BaseTest.BASE_URL);
     clicConReintento(By.id("login-button"));
+    new WebDriverWait(driver, Duration.ofSeconds(10))
+        .until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='error']")));
     Assert.assertTrue(driver.findElement(By.cssSelector("[data-test='error']")).isDisplayed());
   }
 
