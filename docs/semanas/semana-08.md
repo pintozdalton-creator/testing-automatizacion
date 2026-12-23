@@ -40,7 +40,7 @@ Ejecución real de la suite Maven Selenium + TestNG sobre TecnoShop.
 
 | ID | Prueba | Resultado | Estado |
 |---|---|---|---|
-| E2E-033 | tests.PrimerScriptTest.tituloDeLaPagina | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-034 | tests.PrimerScriptTest.tituloDeLaPagina | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
 
 ## 7. Evidencias
 

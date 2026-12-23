@@ -36,13 +36,13 @@ Ejecución real de las 8 peticiones de la colección (JSONPlaceholder + TecnoSho
 
 | ID | Petición | Resultado obtenido | Estado |
 |---|---|---|---|
-| API-01 | GET post 1 | HTTP 200 en 341 ms \| 3/3 aserciones aprobadas | aprobado |
-| API-02 | GET usuario del post | HTTP 200 en 99 ms \| 2/2 aserciones aprobadas | aprobado |
-| API-03 | POST crear post | HTTP 201 en 425 ms \| 2/2 aserciones aprobadas | aprobado |
-| API-04 | GET post inexistente | HTTP 404 en 54 ms \| 1/1 aserciones aprobadas | aprobado |
-| API-05 | DELETE post 1 | HTTP 200 en 442 ms \| 1/1 aserciones aprobadas | aprobado |
-| API-06 | GET catálogo TecnoShop | HTTP 200 en 16 ms \| 3/3 aserciones aprobadas | aprobado |
-| API-07 | GET producto 1 TecnoShop | HTTP 200 en 5 ms \| 2/2 aserciones aprobadas | aprobado |
+| API-01 | GET post 1 | HTTP 200 en 429 ms \| 3/3 aserciones aprobadas | aprobado |
+| API-02 | GET usuario del post | HTTP 200 en 182 ms \| 2/2 aserciones aprobadas | aprobado |
+| API-03 | POST crear post | HTTP 201 en 528 ms \| 2/2 aserciones aprobadas | aprobado |
+| API-04 | GET post inexistente | HTTP 404 en 122 ms \| 1/1 aserciones aprobadas | aprobado |
+| API-05 | DELETE post 1 | HTTP 200 en 214 ms \| 1/1 aserciones aprobadas | aprobado |
+| API-06 | GET catálogo TecnoShop | HTTP 200 en 23 ms \| 3/3 aserciones aprobadas | aprobado |
+| API-07 | GET producto 1 TecnoShop | HTTP 200 en 6 ms \| 2/2 aserciones aprobadas | aprobado |
 | API-08 | POST pedido TecnoShop | HTTP 201 en 6 ms \| 2/2 aserciones aprobadas | aprobado |
 
 ## 7. Evidencias

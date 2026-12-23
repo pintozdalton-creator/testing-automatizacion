@@ -33,10 +33,10 @@ Resultados reales de `LocalizadoresAvanzadosTest`:
 
 | ID | Prueba | Resultado | Estado |
 |---|---|---|---|
-| E2E-015 | tests.LocalizadoresAvanzadosTest.ordenarConSelect | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
-| E2E-016 | tests.LocalizadoresAvanzadosTest.relativosArribaAbajoYCerca | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
-| E2E-017 | tests.LocalizadoresAvanzadosTest.relativosIzquierdaYDerecha | Cannot locate an element using [unknown locator] For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#nosuchelementexception Build info: version: '4.51.0', revision: '35c5fab 35c5fab4a58fa5878edb255eb7747b04ca51a015' System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.21.1' Driver info: driver.version: RemoteWebDriver | fallido |
-| E2E-018 | tests.LocalizadoresAvanzadosTest.xpathYCssCombinados | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-016 | tests.LocalizadoresAvanzadosTest.ordenarConSelect | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-017 | tests.LocalizadoresAvanzadosTest.relativosArribaAbajoYCerca | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-018 | tests.LocalizadoresAvanzadosTest.relativosIzquierdaYDerecha | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-019 | tests.LocalizadoresAvanzadosTest.xpathYCssCombinados | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
 
 ## 7. Evidencias
 

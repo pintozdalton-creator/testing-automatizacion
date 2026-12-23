@@ -37,10 +37,10 @@ Resultados reales de `LoginPomTest`:
 
 | ID | Prueba | Resultado | Estado |
 |---|---|---|---|
-| E2E-029 | tests.LoginPomTest.loginInvalido | Expected condition failed: waiting for pages.LoginPage$$Lambda$686/0x000001273e247ad8@40e7aea9 (tried for 10 seconds with 100 milliseconds interval) | fallido |
-| E2E-030 | tests.LoginPomTest.loginInvalido | Expected condition failed: waiting for pages.LoginPage$$Lambda$686/0x000001273e247ad8@5529fd4e (tried for 10 seconds with 100 milliseconds interval) | fallido |
-| E2E-031 | tests.LoginPomTest.loginValidoYAgregarProducto | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-030 | tests.LoginPomTest.loginInvalido | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-031 | tests.LoginPomTest.loginInvalido | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
 | E2E-032 | tests.LoginPomTest.loginValidoYAgregarProducto | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-033 | tests.LoginPomTest.loginValidoYAgregarProducto | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
 
 ## 7. Evidencias
 

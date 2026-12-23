@@ -39,18 +39,19 @@ Resultado real de la prueba de aceptación `CompraTest` y cifras globales de la 
 
 | ID | Prueba | Resultado | Estado |
 |---|---|---|---|
-| E2E-003 | tests.CompraTest.comprarLaptopDeInicioAFin | Expected condition failed: waiting for element found by By.id: finish to be clickable, but the element was not visible. (tried for 10 seconds with 500 milliseconds interval) Build info: version: '4.51.0', revision: '35c5fab 35c5fab4a58fa5878edb255eb7747b04ca51a015' System info: os.name: 'Windows 11', os.arch: 'amd64', os.version: '10.0', java.version: '17.0.21.1' Driver info: org.openqa.selenium.chrome.ChromeDriver Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 159.0.8154.110, chrome: {chromedriverVersion: 159.0.8154.112 (320e043c271..., userDataDir: C:\Users\US | fallido |
+| E2E-001 | tests.CompraTest.comprarLaptopDeInicioAFin | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-004 | tests.CompraTest.comprarLaptopDeInicioAFin | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
 
 ### Resumen global de la última ejecución
 
-**Ejecución registrada:** `20261222_102950_a553` · **Finalizada:** 2026-12-22T10:33:29-05:00 · **Totales:** 65 ejecutados / 54 aprobados / 11 fallidos
+**Ejecución registrada:** `20261223_002242_fd37` · **Finalizada:** 2026-12-23T00:24:58-05:00 · **Totales:** 66 ejecutados / 66 aprobados / 0 fallidos
 
 | Suite | Herramienta | Total | Aprobados | Fallidos |
 |---|---|---:|---:|---:|
-| semana2 | Selenium WebDriver 4 + Chrome headless | 8 | 7 | 1 |
+| semana2 | Selenium WebDriver 4 + Chrome headless | 8 | 8 | 0 |
 | newman | Postman + Newman 6 (JSONPlaceholder + TecnoShop) | 8 | 8 | 0 |
 | junit | JUnit 5 + Maven Surefire 3.2.5 + JaCoCo | 16 | 16 | 0 |
-| selenium | Selenium 4 + TestNG + H2 (Maven) | 33 | 23 | 10 |
+| selenium | Selenium 4 + TestNG + H2 (Maven) | 34 | 34 | 0 |
 
 
 ## 7. Evidencias

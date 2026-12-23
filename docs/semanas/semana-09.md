@@ -33,8 +33,8 @@ Resultados reales de `LocalizadoresTest`:
 
 | ID | Prueba | Resultado | Estado |
 |---|---|---|---|
-| E2E-019 | tests.LocalizadoresTest.enlaces | expected [true] but found [false] | fallido |
-| E2E-020 | tests.LocalizadoresTest.localizadoresDeTecnoShop | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-020 | tests.LocalizadoresTest.enlaces | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-021 | tests.LocalizadoresTest.localizadoresDeTecnoShop | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
 
 ## 7. Evidencias
 

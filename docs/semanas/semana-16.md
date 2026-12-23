@@ -34,10 +34,10 @@ Resultados reales de `LoginDbTest`:
 
 | ID | Prueba | Resultado | Estado |
 |---|---|---|---|
-| E2E-025 | tests.LoginDbTest.integridadDeDatos | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
-| E2E-026 | tests.LoginDbTest.loginConDatosDeBd[standard_user, secret_sauce, true, Products](1) | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
-| E2E-027 | tests.LoginDbTest.loginConDatosDeBd[locked_out_user, secret_sauce, false, locked out](2) | Expected condition failed: waiting for pages.LoginPage$$Lambda$686/0x000001273e247ad8@5f81507a (tried for 10 seconds with 100 milliseconds interval) | fallido |
-| E2E-028 | tests.LoginDbTest.loginConDatosDeBd[standard_user, mala, false, do not match](3) | Expected condition failed: waiting for pages.LoginPage$$Lambda$686/0x000001273e247ad8@567baa55 (tried for 10 seconds with 100 milliseconds interval) | fallido |
+| E2E-026 | tests.LoginDbTest.integridadDeDatos | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-027 | tests.LoginDbTest.loginConDatosDeBd[standard_user, secret_sauce, true, Products](1) | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-028 | tests.LoginDbTest.loginConDatosDeBd[locked_out_user, secret_sauce, false, locked out](2) | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-029 | tests.LoginDbTest.loginConDatosDeBd[standard_user, mala, false, do not match](3) | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
 
 ## 7. Evidencias
 

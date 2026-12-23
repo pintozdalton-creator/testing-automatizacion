@@ -34,9 +34,9 @@ Resultados reales de `EsperasTest`:
 
 | ID | Prueba | Resultado | Estado |
 |---|---|---|---|
-| E2E-004 | tests.EsperasTest.esperaExplicita | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
-| E2E-005 | tests.EsperasTest.esperaFluida | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
-| E2E-006 | tests.EsperasTest.esperaImplicita | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-005 | tests.EsperasTest.esperaExplicita | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-006 | tests.EsperasTest.esperaFluida | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-007 | tests.EsperasTest.esperaImplicita | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
 
 ## 7. Evidencias
 

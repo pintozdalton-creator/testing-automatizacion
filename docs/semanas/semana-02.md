@@ -47,7 +47,7 @@ Ejecución real vía Selenium WebDriver 4 + Chrome headless sobre `http://127.0.
 | CP-05 | Agregar producto | Contador del carrito = 1 | Contador del carrito = 1 | aprobado |
 | CP-06 | Ordenar por precio | Primer precio = $7.99 | Primer precio = $7.99; primeros 3: ['$7.99', '$25.50', '$49.90'] | aprobado |
 | CP-07 | Quitar producto | El contador desaparece | Contadores de carrito presentes: 0 | aprobado |
-| CP-08 | Compra completa | Mensaje "Thank you for your order!" | Error durante la ejecución: TimeoutException: Message:  \| URL=http://127.0.0.1:8765/sut/checkout/resumen \| pantalla='TecnoShop Tienda de tecnología y servicio técnico · SUT propio Carrito 1 standard_user Salir Resumen del pedido Envío para Dalton Pinto · Código postal: 21001 Total: $799.00 TecnoShop · Proyecto de Testing y Automatizaci' | fallido |
+| CP-08 | Compra completa | Mensaje "Thank you for your order!" | Mensaje: "Thank you for your order!"; URL: http://127.0.0.1:8765/sut/checkout/finalizar | aprobado |
 
 ## 7. Evidencias
 

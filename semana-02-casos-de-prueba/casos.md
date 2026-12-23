@@ -3,7 +3,7 @@
 **Unidad didáctica:** Testing y Automatización de Pruebas Funcionales · 2026-II  
 **Indicador de logro:** C5.IL1. Describe técnicas de desarrollo de script en función del proceso formal de pruebas  
 **Instrumento de evaluación:** Lista de cotejo (ver `lista-cotejo.md`)  
-**Documento generado:** 2026-12-22 10:33:29 Hora est. Pacífico, Sudamérica · Fuente de resultados: ejecuciones reales (`evidence/`)
+**Documento generado:** 2026-12-23 00:25:19 Hora est. Pacífico, Sudamérica · Fuente de resultados: ejecuciones reales (`evidence/`)
 
 ## 1. Criterio de aceptación (Gherkin)
 
@@ -33,14 +33,14 @@
 
 | ID | Descripción | Precondición | Pasos | Entrada / Datos | Resultado esperado | Prioridad | Resultado obtenido (real) | Estado | Evidencia |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| CP-01 | Login válido: Inicio de sesión con credenciales válidas | Navegador abierto en /sut/ sin sesión activa. | 1. Ingresar "standard_user" en Username (id=user-name). 2. Ingresar "secret_sauce" en Password (id=password). 3. Hacer clic en Login (id=login-button). 4. Verificar el título de la página de productos. | standard_user / secret_sauce | Muestra "Products" | Alta | Título mostrado: "Products"; URL: http://127.0.0.1:8765/sut/productos | APROBADO | [Captura](evidence/runs/20261222_102950_a553/screenshots/CP-01.png) |
-| CP-02 | Clave incorrecta: Rechazo de credenciales con clave inválida | Navegador abierto en /sut/ sin sesión activa. | 1. Ingresar "standard_user" en Username. 2. Ingresar "mala" en Password. 3. Hacer clic en Login. 4. Verificar el mensaje de error. | standard_user / mala | Error "do not match" | Alta | Mensaje: "Epic sadface: Username and password do not match any user in this service" | APROBADO | [Captura](evidence/runs/20261222_102950_a553/screenshots/CP-02.png) |
-| CP-03 | Usuario bloqueado: Rechazo de acceso a un usuario bloqueado | Navegador abierto en /sut/ sin sesión activa. | 1. Ingresar "locked_out_user" en Username. 2. Ingresar "secret_sauce" en Password. 3. Hacer clic en Login. 4. Verificar el mensaje de error. | locked_out_user / secret_sauce | Error "locked out" | Alta | Mensaje: "Epic sadface: Sorry, this user has been locked out." | APROBADO | [Captura](evidence/runs/20261222_102950_a553/screenshots/CP-03.png) |
-| CP-04 | Campos vacíos: Validación de campos obligatorios vacíos | Navegador abierto en /sut/ sin sesión activa. | 1. Dejar Username vacío. 2. Dejar Password vacío. 3. Hacer clic en Login. 4. Verificar el mensaje de validación. | vacío / vacío | Error "Username is required" | Media | Mensaje: "Epic sadface: Username is required" | APROBADO | [Captura](evidence/runs/20261222_102950_a553/screenshots/CP-04.png) |
-| CP-05 | Agregar producto: Añadir la Laptop Pro 14 al carrito de compras | Sesión iniciada como standard_user en /sut/productos, carrito vacío. | 1. Hacer clic en Add to cart de Laptop Pro 14 (id=add-to-cart-laptop-pro). 2. Verificar el contador del carrito. | Clic en Add to cart de la laptop | Contador del carrito = 1 | Media | Contador del carrito = 1 | APROBADO | [Captura](evidence/runs/20261222_102950_a553/screenshots/CP-05.png) |
-| CP-06 | Ordenar por precio: Ordenamiento ascendente de productos por precio | Sesión iniciada como standard_user en /sut/productos. | 1. Seleccionar "Price (low to high)" en el selector de ordenamiento (value=lohi). 2. Leer el primer precio de la lista de productos. | Opción "Price (low to high)" | Primer precio = $7.99 | Baja | Primer precio = $7.99; primeros 3: ['$7.99', '$25.50', '$49.90'] | APROBADO | [Captura](evidence/runs/20261222_102950_a553/screenshots/CP-06.png) |
-| CP-07 | Quitar producto: Eliminar la Laptop Pro 14 del carrito de compras | Sesión iniciada como standard_user con Laptop Pro 14 agregada (contador = 1). | 1. Hacer clic en Remove de Laptop Pro 14 (id=remove-laptop-pro). 2. Verificar que no exista el contador del carrito. | Clic en Remove de la laptop | El contador desaparece | Baja | Contadores de carrito presentes: 0 | APROBADO | [Captura](evidence/runs/20261222_102950_a553/screenshots/CP-07.png) |
-| CP-08 | Compra completa: Flujo completo de checkout con la Laptop Pro 14 | Sesión iniciada como standard_user con Laptop Pro 14 en el carrito. | 1. Abrir el carrito (.shopping_cart_link) y hacer clic en Checkout (id=checkout). 2. Ingresar First Name, Last Name y Postal Code. 3. Hacer clic en Continue (id=continue) y luego en Finish (id=finish). 4. Verificar el mensaje de confirmación. | Laptop + datos de envío | Mensaje "Thank you for your order!" | Alta | Error durante la ejecución: TimeoutException: Message:  \| URL=http://127.0.0.1:8765/sut/checkout/resumen \| pantalla='TecnoShop Tienda de tecnología y servicio técnico · SUT propio Carrito 1 standard_user Salir Resumen del pedido Envío para Dalton Pinto · Código postal: 21001 Total: $799.00 TecnoShop · Proyecto de Testing y Automatizaci' | FALLIDO | [Captura](evidence/runs/20261222_102950_a553/screenshots/CP-08.png) |
+| CP-01 | Login válido: Inicio de sesión con credenciales válidas | Navegador abierto en /sut/ sin sesión activa. | 1. Ingresar "standard_user" en Username (id=user-name). 2. Ingresar "secret_sauce" en Password (id=password). 3. Hacer clic en Login (id=login-button). 4. Verificar el título de la página de productos. | standard_user / secret_sauce | Muestra "Products" | Alta | Título mostrado: "Products"; URL: http://127.0.0.1:8765/sut/productos | APROBADO | [Captura](evidence/runs/20261223_002242_fd37/screenshots/CP-01.png) |
+| CP-02 | Clave incorrecta: Rechazo de credenciales con clave inválida | Navegador abierto en /sut/ sin sesión activa. | 1. Ingresar "standard_user" en Username. 2. Ingresar "mala" en Password. 3. Hacer clic en Login. 4. Verificar el mensaje de error. | standard_user / mala | Error "do not match" | Alta | Mensaje: "Epic sadface: Username and password do not match any user in this service" | APROBADO | [Captura](evidence/runs/20261223_002242_fd37/screenshots/CP-02.png) |
+| CP-03 | Usuario bloqueado: Rechazo de acceso a un usuario bloqueado | Navegador abierto en /sut/ sin sesión activa. | 1. Ingresar "locked_out_user" en Username. 2. Ingresar "secret_sauce" en Password. 3. Hacer clic en Login. 4. Verificar el mensaje de error. | locked_out_user / secret_sauce | Error "locked out" | Alta | Mensaje: "Epic sadface: Sorry, this user has been locked out." | APROBADO | [Captura](evidence/runs/20261223_002242_fd37/screenshots/CP-03.png) |
+| CP-04 | Campos vacíos: Validación de campos obligatorios vacíos | Navegador abierto en /sut/ sin sesión activa. | 1. Dejar Username vacío. 2. Dejar Password vacío. 3. Hacer clic en Login. 4. Verificar el mensaje de validación. | vacío / vacío | Error "Username is required" | Media | Mensaje: "Epic sadface: Username is required" | APROBADO | [Captura](evidence/runs/20261223_002242_fd37/screenshots/CP-04.png) |
+| CP-05 | Agregar producto: Añadir la Laptop Pro 14 al carrito de compras | Sesión iniciada como standard_user en /sut/productos, carrito vacío. | 1. Hacer clic en Add to cart de Laptop Pro 14 (id=add-to-cart-laptop-pro). 2. Verificar el contador del carrito. | Clic en Add to cart de la laptop | Contador del carrito = 1 | Media | Contador del carrito = 1 | APROBADO | [Captura](evidence/runs/20261223_002242_fd37/screenshots/CP-05.png) |
+| CP-06 | Ordenar por precio: Ordenamiento ascendente de productos por precio | Sesión iniciada como standard_user en /sut/productos. | 1. Seleccionar "Price (low to high)" en el selector de ordenamiento (value=lohi). 2. Leer el primer precio de la lista de productos. | Opción "Price (low to high)" | Primer precio = $7.99 | Baja | Primer precio = $7.99; primeros 3: ['$7.99', '$25.50', '$49.90'] | APROBADO | [Captura](evidence/runs/20261223_002242_fd37/screenshots/CP-06.png) |
+| CP-07 | Quitar producto: Eliminar la Laptop Pro 14 del carrito de compras | Sesión iniciada como standard_user con Laptop Pro 14 agregada (contador = 1). | 1. Hacer clic en Remove de Laptop Pro 14 (id=remove-laptop-pro). 2. Verificar que no exista el contador del carrito. | Clic en Remove de la laptop | El contador desaparece | Baja | Contadores de carrito presentes: 0 | APROBADO | [Captura](evidence/runs/20261223_002242_fd37/screenshots/CP-07.png) |
+| CP-08 | Compra completa: Flujo completo de checkout con la Laptop Pro 14 | Sesión iniciada como standard_user con Laptop Pro 14 en el carrito. | 1. Abrir el carrito (.shopping_cart_link) y hacer clic en Checkout (id=checkout). 2. Ingresar First Name, Last Name y Postal Code. 3. Hacer clic en Continue (id=continue) y luego en Finish (id=finish). 4. Verificar el mensaje de confirmación. | Laptop + datos de envío | Mensaje "Thank you for your order!" | Alta | Mensaje: "Thank you for your order!"; URL: http://127.0.0.1:8765/sut/checkout/finalizar | APROBADO | [Captura](evidence/runs/20261223_002242_fd37/screenshots/CP-08.png) |
 
 ## 5. Ficha detallada de cada caso
 
@@ -58,7 +58,7 @@
 - **Resultado esperado:** Muestra "Products"
 - **Resultado obtenido:** Título mostrado: "Products"; URL: http://127.0.0.1:8765/sut/productos
 - **Estado:** APROBADO
-- **Evidencia verificable:** evidence/runs/20261222_102950_a553/screenshots/CP-01.png
+- **Evidencia verificable:** evidence/runs/20261223_002242_fd37/screenshots/CP-01.png
 
 ### CP-02 — Clave incorrecta
 
@@ -74,7 +74,7 @@
 - **Resultado esperado:** Error "do not match"
 - **Resultado obtenido:** Mensaje: "Epic sadface: Username and password do not match any user in this service"
 - **Estado:** APROBADO
-- **Evidencia verificable:** evidence/runs/20261222_102950_a553/screenshots/CP-02.png
+- **Evidencia verificable:** evidence/runs/20261223_002242_fd37/screenshots/CP-02.png
 
 ### CP-03 — Usuario bloqueado
 
@@ -90,7 +90,7 @@
 - **Resultado esperado:** Error "locked out"
 - **Resultado obtenido:** Mensaje: "Epic sadface: Sorry, this user has been locked out."
 - **Estado:** APROBADO
-- **Evidencia verificable:** evidence/runs/20261222_102950_a553/screenshots/CP-03.png
+- **Evidencia verificable:** evidence/runs/20261223_002242_fd37/screenshots/CP-03.png
 
 ### CP-04 — Campos vacíos
 
@@ -106,7 +106,7 @@
 - **Resultado esperado:** Error "Username is required"
 - **Resultado obtenido:** Mensaje: "Epic sadface: Username is required"
 - **Estado:** APROBADO
-- **Evidencia verificable:** evidence/runs/20261222_102950_a553/screenshots/CP-04.png
+- **Evidencia verificable:** evidence/runs/20261223_002242_fd37/screenshots/CP-04.png
 
 ### CP-05 — Agregar producto
 
@@ -120,7 +120,7 @@
 - **Resultado esperado:** Contador del carrito = 1
 - **Resultado obtenido:** Contador del carrito = 1
 - **Estado:** APROBADO
-- **Evidencia verificable:** evidence/runs/20261222_102950_a553/screenshots/CP-05.png
+- **Evidencia verificable:** evidence/runs/20261223_002242_fd37/screenshots/CP-05.png
 
 ### CP-06 — Ordenar por precio
 
@@ -134,7 +134,7 @@
 - **Resultado esperado:** Primer precio = $7.99
 - **Resultado obtenido:** Primer precio = $7.99; primeros 3: ['$7.99', '$25.50', '$49.90']
 - **Estado:** APROBADO
-- **Evidencia verificable:** evidence/runs/20261222_102950_a553/screenshots/CP-06.png
+- **Evidencia verificable:** evidence/runs/20261223_002242_fd37/screenshots/CP-06.png
 
 ### CP-07 — Quitar producto
 
@@ -148,7 +148,7 @@
 - **Resultado esperado:** El contador desaparece
 - **Resultado obtenido:** Contadores de carrito presentes: 0
 - **Estado:** APROBADO
-- **Evidencia verificable:** evidence/runs/20261222_102950_a553/screenshots/CP-07.png
+- **Evidencia verificable:** evidence/runs/20261223_002242_fd37/screenshots/CP-07.png
 
 ### CP-08 — Compra completa
 
@@ -162,13 +162,13 @@
   4. Verificar el mensaje de confirmación.
 - **Datos utilizados:** Laptop + datos de envío (producto=Laptop Pro 14, first_name=Dalton, last_name=Pinto, postal_code=21001)
 - **Resultado esperado:** Mensaje "Thank you for your order!"
-- **Resultado obtenido:** Error durante la ejecución: TimeoutException: Message:  | URL=http://127.0.0.1:8765/sut/checkout/resumen | pantalla='TecnoShop Tienda de tecnología y servicio técnico · SUT propio Carrito 1 standard_user Salir Resumen del pedido Envío para Dalton Pinto · Código postal: 21001 Total: $799.00 TecnoShop · Proyecto de Testing y Automatizaci'
-- **Estado:** FALLIDO
-- **Evidencia verificable:** evidence/runs/20261222_102950_a553/screenshots/CP-08.png
+- **Resultado obtenido:** Mensaje: "Thank you for your order!"; URL: http://127.0.0.1:8765/sut/checkout/finalizar
+- **Estado:** APROBADO
+- **Evidencia verificable:** evidence/runs/20261223_002242_fd37/screenshots/CP-08.png
 
 ## 6. Resumen de ejecución real
 
 - Casos con resultado registrado: **8** de 8
-- Aprobados: **7** · Fallidos: **1**
+- Aprobados: **8** · Fallidos: **0**
 - Los resultados se actualizan automáticamente al ejecutar pruebas desde la aplicación web (`python server.py`) o directamente (`python runners/run_semana2.py`).
 - Historial completo, registros de consola y capturas: carpeta `evidence/`.

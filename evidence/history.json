@@ -103,5 +103,314 @@
         "failed": 10
       }
     }
+  },
+  {
+    "id": "20261222_111200_2406",
+    "started_at": "2026-12-22T11:12:00-05:00",
+    "finished_at": "2026-12-22T11:14:27-05:00",
+    "duration_ms": 146414,
+    "status": "con_fallos",
+    "total": 8,
+    "passed": 6,
+    "failed": 2,
+    "case_ids": [
+      "CP-01",
+      "CP-02",
+      "CP-03",
+      "CP-04",
+      "CP-05",
+      "CP-06",
+      "CP-07",
+      "CP-08"
+    ],
+    "suites": {
+      "semana2": {
+        "tool": "Selenium WebDriver 4 + Chrome headless",
+        "total": 8,
+        "passed": 6,
+        "failed": 2
+      }
+    }
+  },
+  {
+    "id": "20261222_234805_c860",
+    "started_at": "2026-12-22T23:48:05-05:00",
+    "finished_at": "2026-12-22T23:50:22-05:00",
+    "duration_ms": 136046,
+    "status": "con_fallos",
+    "total": 65,
+    "passed": 63,
+    "failed": 2,
+    "case_ids": [],
+    "suites": {
+      "semana2": {
+        "tool": "Selenium WebDriver 4 + Chrome headless",
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "newman": {
+        "tool": "Postman + Newman 6 (JSONPlaceholder + TecnoShop)",
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "junit": {
+        "tool": "JUnit 5 + Maven Surefire 3.2.5 + JaCoCo",
+        "total": 16,
+        "passed": 16,
+        "failed": 0
+      },
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 33,
+        "passed": 31,
+        "failed": 2
+      }
+    }
+  },
+  {
+    "id": "20261222_235155_ee34",
+    "started_at": "2026-12-22T23:51:55-05:00",
+    "finished_at": "2026-12-22T23:52:41-05:00",
+    "duration_ms": 46144,
+    "status": "con_fallos",
+    "total": 33,
+    "passed": 32,
+    "failed": 1,
+    "case_ids": [],
+    "suites": {
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 33,
+        "passed": 32,
+        "failed": 1
+      }
+    }
+  },
+  {
+    "id": "20261222_235529_b0e4",
+    "started_at": "2026-12-22T23:55:29-05:00",
+    "finished_at": "2026-12-22T23:56:15-05:00",
+    "duration_ms": 45767,
+    "status": "con_fallos",
+    "total": 33,
+    "passed": 32,
+    "failed": 1,
+    "case_ids": [],
+    "suites": {
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 33,
+        "passed": 32,
+        "failed": 1
+      }
+    }
+  },
+  {
+    "id": "20261222_235856_8bde",
+    "started_at": "2026-12-22T23:58:56-05:00",
+    "finished_at": "2026-12-22T23:59:52-05:00",
+    "duration_ms": 56332,
+    "status": "con_fallos",
+    "total": 33,
+    "passed": 32,
+    "failed": 1,
+    "case_ids": [],
+    "suites": {
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 33,
+        "passed": 32,
+        "failed": 1
+      }
+    }
+  },
+  {
+    "id": "20261223_000321_0745",
+    "started_at": "2026-12-23T00:03:21-05:00",
+    "finished_at": "2026-12-23T00:04:43-05:00",
+    "duration_ms": 81887,
+    "status": "con_fallos",
+    "total": 33,
+    "passed": 32,
+    "failed": 1,
+    "case_ids": [],
+    "suites": {
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 33,
+        "passed": 32,
+        "failed": 1
+      }
+    }
+  },
+  {
+    "id": "20261223_000754_aba2",
+    "started_at": "2026-12-23T00:07:54-05:00",
+    "finished_at": "2026-12-23T00:08:03-05:00",
+    "duration_ms": 9369,
+    "status": "con_fallos",
+    "total": 33,
+    "passed": 32,
+    "failed": 1,
+    "case_ids": [],
+    "suites": {
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 33,
+        "passed": 32,
+        "failed": 1
+      }
+    }
+  },
+  {
+    "id": "20261223_001007_2dab",
+    "started_at": "2026-12-23T00:10:07-05:00",
+    "finished_at": "2026-12-23T00:11:07-05:00",
+    "duration_ms": 60007,
+    "status": "completado",
+    "total": 33,
+    "passed": 33,
+    "failed": 0,
+    "case_ids": [],
+    "suites": {
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 33,
+        "passed": 33,
+        "failed": 0
+      }
+    }
+  },
+  {
+    "id": "20261223_001149_2bfe",
+    "started_at": "2026-12-23T00:11:49-05:00",
+    "finished_at": "2026-12-23T00:14:05-05:00",
+    "duration_ms": 136106,
+    "status": "con_fallos",
+    "total": 65,
+    "passed": 64,
+    "failed": 1,
+    "case_ids": [],
+    "suites": {
+      "semana2": {
+        "tool": "Selenium WebDriver 4 + Chrome headless",
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "newman": {
+        "tool": "Postman + Newman 6 (JSONPlaceholder + TecnoShop)",
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "junit": {
+        "tool": "JUnit 5 + Maven Surefire 3.2.5 + JaCoCo",
+        "total": 16,
+        "passed": 16,
+        "failed": 0
+      },
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 33,
+        "passed": 32,
+        "failed": 1
+      }
+    }
+  },
+  {
+    "id": "20261223_001609_7374",
+    "started_at": "2026-12-23T00:16:09-05:00",
+    "finished_at": "2026-12-23T00:18:07-05:00",
+    "duration_ms": 117935,
+    "status": "con_fallos",
+    "total": 66,
+    "passed": 65,
+    "failed": 1,
+    "case_ids": [],
+    "suites": {
+      "semana2": {
+        "tool": "Selenium WebDriver 4 + Chrome headless",
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "newman": {
+        "tool": "Postman + Newman 6 (JSONPlaceholder + TecnoShop)",
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "junit": {
+        "tool": "JUnit 5 + Maven Surefire 3.2.5 + JaCoCo",
+        "total": 16,
+        "passed": 16,
+        "failed": 0
+      },
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 34,
+        "passed": 33,
+        "failed": 1
+      }
+    }
+  },
+  {
+    "id": "20261223_001916_411b",
+    "started_at": "2026-12-23T00:19:16-05:00",
+    "finished_at": "2026-12-23T00:20:38-05:00",
+    "duration_ms": 81946,
+    "status": "completado",
+    "total": 34,
+    "passed": 34,
+    "failed": 0,
+    "case_ids": [],
+    "suites": {
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 34,
+        "passed": 34,
+        "failed": 0
+      }
+    }
+  },
+  {
+    "id": "20261223_002242_fd37",
+    "started_at": "2026-12-23T00:22:42-05:00",
+    "finished_at": "2026-12-23T00:24:58-05:00",
+    "duration_ms": 135602,
+    "status": "completado",
+    "total": 66,
+    "passed": 66,
+    "failed": 0,
+    "case_ids": [],
+    "suites": {
+      "semana2": {
+        "tool": "Selenium WebDriver 4 + Chrome headless",
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "newman": {
+        "tool": "Postman + Newman 6 (JSONPlaceholder + TecnoShop)",
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "junit": {
+        "tool": "JUnit 5 + Maven Surefire 3.2.5 + JaCoCo",
+        "total": 16,
+        "passed": 16,
+        "failed": 0
+      },
+      "selenium": {
+        "tool": "Selenium 4 + TestNG + H2 (Maven)",
+        "total": 34,
+        "passed": 34,
+        "failed": 0
+      }
+    }
   }
 ]

@@ -34,11 +34,11 @@ Diseño y verificación de las 5 peticiones de la guía (API-01..API-05) y las 3
 
 | ID | Petición | Resultado obtenido | Estado |
 |---|---|---|---|
-| API-01 | GET post 1 | HTTP 200 en 341 ms \| 3/3 aserciones aprobadas | aprobado |
-| API-02 | GET usuario del post | HTTP 200 en 99 ms \| 2/2 aserciones aprobadas | aprobado |
-| API-03 | POST crear post | HTTP 201 en 425 ms \| 2/2 aserciones aprobadas | aprobado |
-| API-04 | GET post inexistente | HTTP 404 en 54 ms \| 1/1 aserciones aprobadas | aprobado |
-| API-05 | DELETE post 1 | HTTP 200 en 442 ms \| 1/1 aserciones aprobadas | aprobado |
+| API-01 | GET post 1 | HTTP 200 en 429 ms \| 3/3 aserciones aprobadas | aprobado |
+| API-02 | GET usuario del post | HTTP 200 en 182 ms \| 2/2 aserciones aprobadas | aprobado |
+| API-03 | POST crear post | HTTP 201 en 528 ms \| 2/2 aserciones aprobadas | aprobado |
+| API-04 | GET post inexistente | HTTP 404 en 122 ms \| 1/1 aserciones aprobadas | aprobado |
+| API-05 | DELETE post 1 | HTTP 200 en 214 ms \| 1/1 aserciones aprobadas | aprobado |
 
 ## 7. Evidencias
 

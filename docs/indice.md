@@ -24,11 +24,11 @@ Proyecto: **TecnoShop · Testing y Automatización de Pruebas Funcionales (2026-
 
 ## Última ejecución registrada
 
-**Ejecución registrada:** `20261222_102950_a553` · **Finalizada:** 2026-12-22T10:33:29-05:00 · **Totales:** 65 ejecutados / 54 aprobados / 11 fallidos
+**Ejecución registrada:** `20261223_002242_fd37` · **Finalizada:** 2026-12-23T00:24:58-05:00 · **Totales:** 66 ejecutados / 66 aprobados / 0 fallidos
 
 | Suite | Herramienta | Total | Aprobados | Fallidos |
 |---|---|---:|---:|---:|
-| semana2 | Selenium WebDriver 4 + Chrome headless | 8 | 7 | 1 |
+| semana2 | Selenium WebDriver 4 + Chrome headless | 8 | 8 | 0 |
 | newman | Postman + Newman 6 (JSONPlaceholder + TecnoShop) | 8 | 8 | 0 |
 | junit | JUnit 5 + Maven Surefire 3.2.5 + JaCoCo | 16 | 16 | 0 |
-| selenium | Selenium 4 + TestNG + H2 (Maven) | 33 | 23 | 10 |
+| selenium | Selenium 4 + TestNG + H2 (Maven) | 34 | 34 | 0 |

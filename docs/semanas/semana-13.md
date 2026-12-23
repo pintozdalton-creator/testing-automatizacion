@@ -34,10 +34,10 @@ Resultados reales de `ExcepcionesTest`:
 
 | ID | Prueba | Resultado | Estado |
 |---|---|---|---|
-| E2E-007 | tests.ExcepcionesTest.elementoNoInteractuable | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
-| E2E-008 | tests.ExcepcionesTest.noSuchElementConTryCatch | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
-| E2E-009 | tests.ExcepcionesTest.recuperacionConReintento | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
-| E2E-010 | tests.ExcepcionesTest.timeoutExceptionConEspera | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-008 | tests.ExcepcionesTest.elementoNoInteractuable | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-009 | tests.ExcepcionesTest.noSuchElementConTryCatch | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-010 | tests.ExcepcionesTest.recuperacionConReintento | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-011 | tests.ExcepcionesTest.timeoutExceptionConEspera | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
 
 ## 7. Evidencias
 

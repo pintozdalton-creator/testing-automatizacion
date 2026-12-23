@@ -33,10 +33,10 @@ Resultados reales de `InteraccionesTest`:
 
 | ID | Prueba | Resultado | Estado |
 |---|---|---|---|
-| E2E-011 | tests.InteraccionesTest.casillaDeVerificacion | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
-| E2E-012 | tests.InteraccionesTest.escribirYHacerClic | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
-| E2E-013 | tests.InteraccionesTest.pasarElMouse | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
-| E2E-014 | tests.InteraccionesTest.seleccionarEnLista | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-012 | tests.InteraccionesTest.casillaDeVerificacion | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-013 | tests.InteraccionesTest.escribirYHacerClic | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-014 | tests.InteraccionesTest.pasarElMouse | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
+| E2E-015 | tests.InteraccionesTest.seleccionarEnLista | Sin fallos: aserciones TestNG/Selenium satisfechas | aprobado |
 
 ## 7. Evidencias
 

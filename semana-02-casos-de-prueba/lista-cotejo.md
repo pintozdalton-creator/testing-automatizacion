@@ -18,4 +18,4 @@
 | 11 | Pruebas de integración API con Postman/Newman | CUMPLIDO | `postman/API-Posts.postman_collection.json` · `reporte-api.html` |
 | 12 | Aplicación web con conexión real a los ejecutores de pruebas | CUMPLIDO | `server.py` · `web/` · `README.md` |
 
-**Estado de la ejecución funcional:** 7/8 aprobados en la última ejecución registrada.
+**Estado de la ejecución funcional:** 8/8 aprobados en la última ejecución registrada.

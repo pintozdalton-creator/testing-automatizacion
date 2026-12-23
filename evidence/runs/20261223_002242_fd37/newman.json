@@ -1,0 +1,3854 @@
+{
+  "collection": {
+    "item": [
+      {
+        "id": "2cce4f93-84b8-4bd9-b5a0-9ad2eb8e836b",
+        "name": "GET post 1",
+        "request": {
+          "url": {
+            "path": [
+              "posts",
+              "1"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "36ede5df-2154-4c43-a182-27e808ba1454",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                "const body = pm.response.json();",
+                "pm.test('Tiene userId y title', () => { pm.expect(body).to.have.property('userId'); pm.expect(body.title).to.be.a('string'); });",
+                "pm.test('Responde en menos de 2500 ms', () => pm.expect(pm.response.responseTime).to.be.below(2500));",
+                "pm.collectionVariables.set('userId', body.userId);"
+              ],
+              "_lastExecutionId": "6d2afb73-fce6-4804-a400-6f48b09d82d2"
+            }
+          }
+        ]
+      },
+      {
+        "id": "7ff7d729-f1cd-4b5d-8efa-cdb8e51b3021",
+        "name": "GET usuario del post",
+        "request": {
+          "url": {
+            "path": [
+              "users",
+              "{{userId}}"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "52863d47-0050-40a2-ae66-c1a797553f0d",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                "pm.test('El id coincide con userId', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('userId'))));"
+              ],
+              "_lastExecutionId": "43af6a56-207a-42f8-8a52-9bdfbe8bdd8c"
+            }
+          }
+        ]
+      },
+      {
+        "id": "9d2ae29a-b47a-40fa-a62a-ae03bec90eba",
+        "name": "POST crear post",
+        "request": {
+          "url": {
+            "path": [
+              "posts"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "POST",
+          "body": {
+            "mode": "urlencoded",
+            "urlencoded": [
+              {
+                "key": "title",
+                "value": "mi post"
+              },
+              {
+                "key": "body",
+                "value": "contenido"
+              },
+              {
+                "key": "userId",
+                "value": "1"
+              }
+            ]
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "0ed8e795-b890-4df2-9287-402987206462",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                "pm.test('Devuelve id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+              ],
+              "_lastExecutionId": "d7a3d26f-4963-48d5-ae8f-bedced01d126"
+            }
+          }
+        ]
+      },
+      {
+        "id": "7fd48a77-36c9-4a55-9ef0-d5f8f0a286a5",
+        "name": "GET post inexistente",
+        "request": {
+          "url": {
+            "path": [
+              "posts",
+              "99999"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "d3f1b198-24b4-4eb6-88a4-8191a3e351ec",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 404', () => pm.response.to.have.status(404));"
+              ],
+              "_lastExecutionId": "2cc12ba8-9e97-4ecb-8cfb-e5674d1587cd"
+            }
+          }
+        ]
+      },
+      {
+        "id": "3f73f21f-968c-4bad-ae14-373e2eb7de6a",
+        "name": "DELETE post 1",
+        "request": {
+          "url": {
+            "path": [
+              "posts",
+              "1"
+            ],
+            "host": [
+              "{{baseUrl}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "DELETE"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "699eb63e-ec37-4539-9e96-d1870e08b712",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));"
+              ],
+              "_lastExecutionId": "1bf6fb12-cea7-437b-82f5-d9b95aa458e9"
+            }
+          }
+        ]
+      },
+      {
+        "id": "84980ad7-774a-4320-80e0-0e56c60c51ea",
+        "name": "GET catálogo TecnoShop",
+        "request": {
+          "url": {
+            "path": [
+              "productos"
+            ],
+            "host": [
+              "{{sutApi}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "b6d5b858-63ff-4e2f-bfd9-4b947a1d1509",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                "const productos = pm.response.json();",
+                "pm.test('El catálogo tiene 6 productos', () => pm.expect(productos).to.have.lengthOf(6));",
+                "pm.test('Cada producto tiene id, title y precio', () => productos.forEach(p => { pm.expect(p).to.have.property('id'); pm.expect(p.title).to.be.a('string'); pm.expect(p.precio).to.be.a('number'); }));"
+              ],
+              "_lastExecutionId": "b8459c40-3233-4f36-bc73-b4044c0e306d"
+            }
+          }
+        ]
+      },
+      {
+        "id": "58180a4d-0025-4f23-9ab9-60eeb2d7aa56",
+        "name": "GET producto 1 TecnoShop",
+        "request": {
+          "url": {
+            "path": [
+              "productos",
+              "1"
+            ],
+            "host": [
+              "{{sutApi}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "method": "GET"
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "8bcb9329-ba87-4067-8860-c5f3c9e92f8a",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                "pm.test('Es Laptop Pro 14', () => pm.expect(pm.response.json().title).to.eql('Laptop Pro 14'));"
+              ],
+              "_lastExecutionId": "6fadde29-ecca-423e-8b57-ed9acf96960e"
+            }
+          }
+        ]
+      },
+      {
+        "id": "6fbe1fd4-55c3-44f0-97d0-933def2bf65d",
+        "name": "POST pedido TecnoShop",
+        "request": {
+          "url": {
+            "path": [
+              "pedidos"
+            ],
+            "host": [
+              "{{sutApi}}"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"producto\":\"laptop-pro\",\"cantidad\":1}"
+          }
+        },
+        "response": [],
+        "event": [
+          {
+            "listen": "test",
+            "script": {
+              "id": "f66821cf-505c-421e-8509-1f90d5324317",
+              "type": "text/javascript",
+              "exec": [
+                "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                "pm.test('Devuelve id y estado registrado', () => { const b = pm.response.json(); pm.expect(b).to.have.property('id'); pm.expect(b.estado).to.eql('registrado'); });"
+              ],
+              "_lastExecutionId": "35e08522-ff79-4660-8d0b-4a7a76cf44d2"
+            }
+          }
+        ]
+      }
+    ],
+    "event": [],
+    "variable": [
+      {
+        "type": "any",
+        "value": "https://jsonplaceholder.typicode.com",
+        "key": "baseUrl"
+      },
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:8765/sut/api",
+        "key": "sutApi"
+      }
+    ],
+    "info": {
+      "_postman_id": "d2b2da9e-ac36-46b4-becd-8599498a86fe",
+      "name": "API Posts + TecnoShop (Semanas 5 y 6)",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Colección de integración: 5 peticiones encadenadas a la API pública JSONPlaceholder (guía) y 3 peticiones a la API local de TecnoShop.",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "id": "5299509c-08b0-4e44-bc21-570b091cd779",
+    "values": []
+  },
+  "globals": {
+    "id": "344a4804-2479-42d2-b360-3ada8cac7d92",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 16,
+        "pending": 0,
+        "failed": 0
+      },
+      "testScripts": {
+        "total": 8,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 0,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 188.75,
+      "responseMin": 6,
+      "responseMax": 528,
+      "responseSd": 184.46459687430539,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1798003403780,
+      "completed": 1798003405957
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 8,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "2ec00a12-6f37-4103-81f7-bcdb8f8fa418",
+          "httpRequestId": "35f2a667-67d9-45b8-8870-f5f2be3fc1a0"
+        },
+        "item": {
+          "id": "2cce4f93-84b8-4bd9-b5a0-9ad2eb8e836b",
+          "name": "GET post 1",
+          "request": {
+            "url": {
+              "path": [
+                "posts",
+                "1"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "36ede5df-2154-4c43-a182-27e808ba1454",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Tiene userId y title', () => { pm.expect(body).to.have.property('userId'); pm.expect(body.title).to.be.a('string'); });",
+                  "pm.test('Responde en menos de 2500 ms', () => pm.expect(pm.response.responseTime).to.be.below(2500));",
+                  "pm.collectionVariables.set('userId', body.userId);"
+                ],
+                "_lastExecutionId": "6d2afb73-fce6-4804-a400-6f48b09d82d2"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "posts",
+              "1"
+            ],
+            "host": [
+              "jsonplaceholder",
+              "typicode",
+              "com"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "e84c09df-8263-400e-b42c-c82266042665",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "jsonplaceholder.typicode.com",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "71bf0b6c-551e-411a-94cf-48eaefaf9718",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 05:23:24 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "access-control-allow-credentials",
+              "value": "true"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=43200"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"124-yiKdLzqO5gfBrJFrcdJ8Yq0LGnU\""
+            },
+            {
+              "key": "expires",
+              "value": "-1"
+            },
+            {
+              "key": "pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "vary",
+              "value": "Origin, Accept-Encoding"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "Express"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "3600000"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "3599999"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1790812826"
+            },
+            {
+              "key": "Age",
+              "value": "18148"
+            },
+            {
+              "key": "Nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "HIT"
+            },
+            {
+              "key": "Report-To",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=q0GWSUwcmnSmGo%2B6QsbV2pfsV7MUXYDHw%2BMgJ1OUBBh4wYxkq6v8juTvup3gJ6Mpzn%2BekBtIsvnp48ZKZsvwUpe8bPD6Y3aQ8pTM7IU13ZrXgYMAnhMJz4kS6aU6Ee%2FvN%2B2N9PMEPBA5YNWnlHA8\"}]}"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "br"
+            },
+            {
+              "key": "Server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "CF-RAY",
+              "value": "a6e4ef1e2dbe48dc-LIM"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              10,
+              32,
+              32,
+              34,
+              117,
+              115,
+              101,
+              114,
+              73,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              10,
+              32,
+              32,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              10,
+              32,
+              32,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              32,
+              34,
+              115,
+              117,
+              110,
+              116,
+              32,
+              97,
+              117,
+              116,
+              32,
+              102,
+              97,
+              99,
+              101,
+              114,
+              101,
+              32,
+              114,
+              101,
+              112,
+              101,
+              108,
+              108,
+              97,
+              116,
+              32,
+              112,
+              114,
+              111,
+              118,
+              105,
+              100,
+              101,
+              110,
+              116,
+              32,
+              111,
+              99,
+              99,
+              97,
+              101,
+              99,
+              97,
+              116,
+              105,
+              32,
+              101,
+              120,
+              99,
+              101,
+              112,
+              116,
+              117,
+              114,
+              105,
+              32,
+              111,
+              112,
+              116,
+              105,
+              111,
+              32,
+              114,
+              101,
+              112,
+              114,
+              101,
+              104,
+              101,
+              110,
+              100,
+              101,
+              114,
+              105,
+              116,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              98,
+              111,
+              100,
+              121,
+              34,
+              58,
+              32,
+              34,
+              113,
+              117,
+              105,
+              97,
+              32,
+              101,
+              116,
+              32,
+              115,
+              117,
+              115,
+              99,
+              105,
+              112,
+              105,
+              116,
+              92,
+              110,
+              115,
+              117,
+              115,
+              99,
+              105,
+              112,
+              105,
+              116,
+              32,
+              114,
+              101,
+              99,
+              117,
+              115,
+              97,
+              110,
+              100,
+              97,
+              101,
+              32,
+              99,
+              111,
+              110,
+              115,
+              101,
+              113,
+              117,
+              117,
+              110,
+              116,
+              117,
+              114,
+              32,
+              101,
+              120,
+              112,
+              101,
+              100,
+              105,
+              116,
+              97,
+              32,
+              101,
+              116,
+              32,
+              99,
+              117,
+              109,
+              92,
+              110,
+              114,
+              101,
+              112,
+              114,
+              101,
+              104,
+              101,
+              110,
+              100,
+              101,
+              114,
+              105,
+              116,
+              32,
+              109,
+              111,
+              108,
+              101,
+              115,
+              116,
+              105,
+              97,
+              101,
+              32,
+              117,
+              116,
+              32,
+              117,
+              116,
+              32,
+              113,
+              117,
+              97,
+              115,
+              32,
+              116,
+              111,
+              116,
+              97,
+              109,
+              92,
+              110,
+              110,
+              111,
+              115,
+              116,
+              114,
+              117,
+              109,
+              32,
+              114,
+              101,
+              114,
+              117,
+              109,
+              32,
+              101,
+              115,
+              116,
+              32,
+              97,
+              117,
+              116,
+              101,
+              109,
+              32,
+              115,
+              117,
+              110,
+              116,
+              32,
+              114,
+              101,
+              109,
+              32,
+              101,
+              118,
+              101,
+              110,
+              105,
+              101,
+              116,
+              32,
+              97,
+              114,
+              99,
+              104,
+              105,
+              116,
+              101,
+              99,
+              116,
+              111,
+              34,
+              10,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 429,
+          "responseSize": 292
+        },
+        "id": "2cce4f93-84b8-4bd9-b5a0-9ad2eb8e836b",
+        "assertions": [
+          {
+            "assertion": "Status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Tiene userId y title",
+            "skipped": false
+          },
+          {
+            "assertion": "Responde en menos de 2500 ms",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "d020efaa-420c-4336-9aed-2b53853036a6",
+          "length": 8,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "b9c61541-86b0-436e-a0df-9a9df51f8ffd"
+        },
+        "item": {
+          "id": "7ff7d729-f1cd-4b5d-8efa-cdb8e51b3021",
+          "name": "GET usuario del post",
+          "request": {
+            "url": {
+              "path": [
+                "users",
+                "{{userId}}"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "52863d47-0050-40a2-ae66-c1a797553f0d",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('El id coincide con userId', () => pm.expect(pm.response.json().id).to.eql(Number(pm.collectionVariables.get('userId'))));"
+                ],
+                "_lastExecutionId": "43af6a56-207a-42f8-8a52-9bdfbe8bdd8c"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "users",
+              "1"
+            ],
+            "host": [
+              "jsonplaceholder",
+              "typicode",
+              "com"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "4b287dd4-fa6e-405c-8d15-1569066e79c4",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "jsonplaceholder.typicode.com",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "6dcfed51-facd-4c10-973b-53d90b5ae343",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 05:23:24 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "access-control-allow-credentials",
+              "value": "true"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=43200"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"1fd-+2Y3G3w049iSZtw5t1mzSnunngE\""
+            },
+            {
+              "key": "expires",
+              "value": "-1"
+            },
+            {
+              "key": "pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "vary",
+              "value": "Origin, Accept-Encoding"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "Express"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "3600000"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "3599907"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1797836419"
+            },
+            {
+              "key": "Report-To",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=DFFcnmakof57hFTnyEo02QwiDNfxygPHbugGAP%2BigVI6a%2BpUC1ecopnX4Z16dIYBRx4uODzA886aadX4uxWErtMZzbsoLdcMvmn4bUz5bGLUtjXGeWJlAbavSihpYRIpN611azGh6MYn1Q%2F1ozcg\"}]}"
+            },
+            {
+              "key": "Nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "Age",
+              "value": "26273"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "HIT"
+            },
+            {
+              "key": "Content-Encoding",
+              "value": "br"
+            },
+            {
+              "key": "Server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "CF-RAY",
+              "value": "a6e4ef1f9f4548dc-LIM"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              10,
+              32,
+              32,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              10,
+              32,
+              32,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              32,
+              34,
+              76,
+              101,
+              97,
+              110,
+              110,
+              101,
+              32,
+              71,
+              114,
+              97,
+              104,
+              97,
+              109,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              117,
+              115,
+              101,
+              114,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              32,
+              34,
+              66,
+              114,
+              101,
+              116,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              101,
+              109,
+              97,
+              105,
+              108,
+              34,
+              58,
+              32,
+              34,
+              83,
+              105,
+              110,
+              99,
+              101,
+              114,
+              101,
+              64,
+              97,
+              112,
+              114,
+              105,
+              108,
+              46,
+              98,
+              105,
+              122,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              97,
+              100,
+              100,
+              114,
+              101,
+              115,
+              115,
+              34,
+              58,
+              32,
+              123,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              115,
+              116,
+              114,
+              101,
+              101,
+              116,
+              34,
+              58,
+              32,
+              34,
+              75,
+              117,
+              108,
+              97,
+              115,
+              32,
+              76,
+              105,
+              103,
+              104,
+              116,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              115,
+              117,
+              105,
+              116,
+              101,
+              34,
+              58,
+              32,
+              34,
+              65,
+              112,
+              116,
+              46,
+              32,
+              53,
+              53,
+              54,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              99,
+              105,
+              116,
+              121,
+              34,
+              58,
+              32,
+              34,
+              71,
+              119,
+              101,
+              110,
+              98,
+              111,
+              114,
+              111,
+              117,
+              103,
+              104,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              122,
+              105,
+              112,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              32,
+              34,
+              57,
+              50,
+              57,
+              57,
+              56,
+              45,
+              51,
+              56,
+              55,
+              52,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              103,
+              101,
+              111,
+              34,
+              58,
+              32,
+              123,
+              10,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              34,
+              108,
+              97,
+              116,
+              34,
+              58,
+              32,
+              34,
+              45,
+              51,
+              55,
+              46,
+              51,
+              49,
+              53,
+              57,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              32,
+              32,
+              34,
+              108,
+              110,
+              103,
+              34,
+              58,
+              32,
+              34,
+              56,
+              49,
+              46,
+              49,
+              52,
+              57,
+              54,
+              34,
+              10,
+              32,
+              32,
+              32,
+              32,
+              125,
+              10,
+              32,
+              32,
+              125,
+              44,
+              10,
+              32,
+              32,
+              34,
+              112,
+              104,
+              111,
+              110,
+              101,
+              34,
+              58,
+              32,
+              34,
+              49,
+              45,
+              55,
+              55,
+              48,
+              45,
+              55,
+              51,
+              54,
+              45,
+              56,
+              48,
+              51,
+              49,
+              32,
+              120,
+              53,
+              54,
+              52,
+              52,
+              50,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              119,
+              101,
+              98,
+              115,
+              105,
+              116,
+              101,
+              34,
+              58,
+              32,
+              34,
+              104,
+              105,
+              108,
+              100,
+              101,
+              103,
+              97,
+              114,
+              100,
+              46,
+              111,
+              114,
+              103,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              99,
+              111,
+              109,
+              112,
+              97,
+              110,
+              121,
+              34,
+              58,
+              32,
+              123,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              32,
+              34,
+              82,
+              111,
+              109,
+              97,
+              103,
+              117,
+              101,
+              114,
+              97,
+              45,
+              67,
+              114,
+              111,
+              110,
+              97,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              99,
+              97,
+              116,
+              99,
+              104,
+              80,
+              104,
+              114,
+              97,
+              115,
+              101,
+              34,
+              58,
+              32,
+              34,
+              77,
+              117,
+              108,
+              116,
+              105,
+              45,
+              108,
+              97,
+              121,
+              101,
+              114,
+              101,
+              100,
+              32,
+              99,
+              108,
+              105,
+              101,
+              110,
+              116,
+              45,
+              115,
+              101,
+              114,
+              118,
+              101,
+              114,
+              32,
+              110,
+              101,
+              117,
+              114,
+              97,
+              108,
+              45,
+              110,
+              101,
+              116,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              98,
+              115,
+              34,
+              58,
+              32,
+              34,
+              104,
+              97,
+              114,
+              110,
+              101,
+              115,
+              115,
+              32,
+              114,
+              101,
+              97,
+              108,
+              45,
+              116,
+              105,
+              109,
+              101,
+              32,
+              101,
+              45,
+              109,
+              97,
+              114,
+              107,
+              101,
+              116,
+              115,
+              34,
+              10,
+              32,
+              32,
+              125,
+              10,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 182,
+          "responseSize": 509
+        },
+        "id": "7ff7d729-f1cd-4b5d-8efa-cdb8e51b3021",
+        "assertions": [
+          {
+            "assertion": "Status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "El id coincide con userId",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "80760c47-eff2-472a-8a72-92bbc1697b24",
+          "length": 8,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "02f8712b-6ad5-4406-b08a-fef86053c97d"
+        },
+        "item": {
+          "id": "9d2ae29a-b47a-40fa-a62a-ae03bec90eba",
+          "name": "POST crear post",
+          "request": {
+            "url": {
+              "path": [
+                "posts"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "POST",
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "title",
+                  "value": "mi post"
+                },
+                {
+                  "key": "body",
+                  "value": "contenido"
+                },
+                {
+                  "key": "userId",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "0ed8e795-b890-4df2-9287-402987206462",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));",
+                  "pm.test('Devuelve id', () => pm.expect(pm.response.json()).to.have.property('id'));"
+                ],
+                "_lastExecutionId": "d7a3d26f-4963-48d5-ae8f-bedced01d126"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "posts"
+            ],
+            "host": [
+              "jsonplaceholder",
+              "typicode",
+              "com"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "d93eb9f7-71fc-42ed-afcb-b02defcd12f7",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "jsonplaceholder.typicode.com",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "39",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "urlencoded",
+            "urlencoded": [
+              {
+                "key": "title",
+                "value": "mi post"
+              },
+              {
+                "key": "body",
+                "value": "contenido"
+              },
+              {
+                "key": "userId",
+                "value": "1"
+              }
+            ]
+          }
+        },
+        "response": {
+          "id": "7d365f12-6ed6-4225-92cc-c0fbca4cf06a",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 05:23:25 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "77"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "access-control-allow-credentials",
+              "value": "true"
+            },
+            {
+              "key": "access-control-expose-headers",
+              "value": "Location"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"4d-7y1c9kUiesEqW92MqoBgbt1PFJI\""
+            },
+            {
+              "key": "expires",
+              "value": "-1"
+            },
+            {
+              "key": "location",
+              "value": "https://jsonplaceholder.typicode.com/posts/101"
+            },
+            {
+              "key": "pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "vary",
+              "value": "Origin, X-HTTP-Method-Override, Accept-Encoding"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "Express"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "3600000"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "3599993"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1798004348"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "Report-To",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=yckticqsUBHKprYrS489VwoOW5cS6rmR%2Byvfby5tBE00A6bjq03vjuqPVoWGUThPHjnCFmMvGmUvlJywZzh3JdEIEJ85XJ%2BtepJ0EzcKZ%2FXESXI3zmyqoBH%2FDXwDj3CiAO6iACH%2BFVCI5ah3jwh9\"}]}"
+            },
+            {
+              "key": "Nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "Server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "CF-RAY",
+              "value": "a6e4ef21593d48dc-LIM"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              10,
+              32,
+              32,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              32,
+              34,
+              109,
+              105,
+              32,
+              112,
+              111,
+              115,
+              116,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              98,
+              111,
+              100,
+              121,
+              34,
+              58,
+              32,
+              34,
+              99,
+              111,
+              110,
+              116,
+              101,
+              110,
+              105,
+              100,
+              111,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              117,
+              115,
+              101,
+              114,
+              73,
+              100,
+              34,
+              58,
+              32,
+              34,
+              49,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              48,
+              49,
+              10,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 528,
+          "responseSize": 77
+        },
+        "id": "9d2ae29a-b47a-40fa-a62a-ae03bec90eba",
+        "assertions": [
+          {
+            "assertion": "Status 201",
+            "skipped": false
+          },
+          {
+            "assertion": "Devuelve id",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "d090cdd9-71b7-4d90-99ed-ddf3b831308c",
+          "length": 8,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "de8de78e-a72d-42c4-a5c5-4e2adbf70d59"
+        },
+        "item": {
+          "id": "7fd48a77-36c9-4a55-9ef0-d5f8f0a286a5",
+          "name": "GET post inexistente",
+          "request": {
+            "url": {
+              "path": [
+                "posts",
+                "99999"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "d3f1b198-24b4-4eb6-88a4-8191a3e351ec",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 404', () => pm.response.to.have.status(404));"
+                ],
+                "_lastExecutionId": "2cc12ba8-9e97-4ecb-8cfb-e5674d1587cd"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "posts",
+              "99999"
+            ],
+            "host": [
+              "jsonplaceholder",
+              "typicode",
+              "com"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "1d201f26-c4ae-4709-8fbf-bdea8c0f3246",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "jsonplaceholder.typicode.com",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "600fe7f9-b91d-4f1a-b550-5bfbd9f5be97",
+          "status": "Not Found",
+          "code": 404,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 05:23:25 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "2"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "access-control-allow-credentials",
+              "value": "true"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "max-age=43200"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"2-vyGp6PvFo4RvsFtPoIWeCReyIC8\""
+            },
+            {
+              "key": "expires",
+              "value": "-1"
+            },
+            {
+              "key": "pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "vary",
+              "value": "Origin, Accept-Encoding"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "Express"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "3600000"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "3599999"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1797986348"
+            },
+            {
+              "key": "Nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "Age",
+              "value": "17798"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "HIT"
+            },
+            {
+              "key": "Report-To",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=mcIGhw9pkfLi4xsNbW9yMWDpbGlwr4dBzMlYQNnfUQMbUAideC7FKURMjd5zgZAwd36eNSlhiguocBX%2FqwXYTfyA1pDW7qUIIuPKNIyaJ2sJRqUB0ddSn6VEnVlLOB%2B4vpOaEh0cOCQzzErpzCON\"}]}"
+            },
+            {
+              "key": "Server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "CF-RAY",
+              "value": "a6e4ef251d1648dc-LIM"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 122,
+          "responseSize": 2
+        },
+        "id": "7fd48a77-36c9-4a55-9ef0-d5f8f0a286a5",
+        "assertions": [
+          {
+            "assertion": "Status 404",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "6db5409a-b377-42ad-a094-eadbb3427ff0",
+          "length": 8,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "b12e3c2e-3c18-4505-a30c-60322140c01a"
+        },
+        "item": {
+          "id": "3f73f21f-968c-4bad-ae14-373e2eb7de6a",
+          "name": "DELETE post 1",
+          "request": {
+            "url": {
+              "path": [
+                "posts",
+                "1"
+              ],
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "DELETE"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "699eb63e-ec37-4539-9e96-d1870e08b712",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "_lastExecutionId": "1bf6fb12-cea7-437b-82f5-d9b95aa458e9"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "https",
+            "path": [
+              "posts",
+              "1"
+            ],
+            "host": [
+              "jsonplaceholder",
+              "typicode",
+              "com"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "b9464fd6-d599-4418-8448-868257dede35",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "jsonplaceholder.typicode.com",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "DELETE"
+        },
+        "response": {
+          "id": "8875dceb-05d1-4aa9-ae36-9e4a6d917780",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 05:23:25 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "2"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "access-control-allow-credentials",
+              "value": "true"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"2-vyGp6PvFo4RvsFtPoIWeCReyIC8\""
+            },
+            {
+              "key": "expires",
+              "value": "-1"
+            },
+            {
+              "key": "pragma",
+              "value": "no-cache"
+            },
+            {
+              "key": "vary",
+              "value": "Origin, Accept-Encoding"
+            },
+            {
+              "key": "x-content-type-options",
+              "value": "nosniff"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "Express"
+            },
+            {
+              "key": "x-ratelimit-limit",
+              "value": "3600000"
+            },
+            {
+              "key": "x-ratelimit-remaining",
+              "value": "3599992"
+            },
+            {
+              "key": "x-ratelimit-reset",
+              "value": "1798004348"
+            },
+            {
+              "key": "cf-cache-status",
+              "value": "DYNAMIC"
+            },
+            {
+              "key": "Report-To",
+              "value": "{\"group\":\"cf-nel\",\"max_age\":604800,\"endpoints\":[{\"url\":\"https://a.nel.cloudflare.com/report/v4?s=0s52yFXx9aNIz4HBA28klm9GJejUJYyFOxz3RknqJTYRecM8L4RQcX2UVZoYzcIpR%2BzYDiA0wrgR0t4B%2BtVi2PyfhYaDcdVgAJhhSrRfR0kpt7%2Fjiv6iqJSTZVga3O0UJWa83%2FRlB%2BgSp5EVQkC1\"}]}"
+            },
+            {
+              "key": "Nel",
+              "value": "{\"report_to\":\"cf-nel\",\"success_fraction\":0.0,\"max_age\":604800}"
+            },
+            {
+              "key": "Server",
+              "value": "cloudflare"
+            },
+            {
+              "key": "CF-RAY",
+              "value": "a6e4ef266eab48dc-LIM"
+            },
+            {
+              "key": "alt-svc",
+              "value": "h3=\":443\"; ma=86400"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 214,
+          "responseSize": 2
+        },
+        "id": "3f73f21f-968c-4bad-ae14-373e2eb7de6a",
+        "assertions": [
+          {
+            "assertion": "Status 200",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "da31b602-3b43-422c-9647-4542982c37f7",
+          "length": 8,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "377226aa-a4d9-4de6-89cc-a5e8849a7bb3"
+        },
+        "item": {
+          "id": "84980ad7-774a-4320-80e0-0e56c60c51ea",
+          "name": "GET catálogo TecnoShop",
+          "request": {
+            "url": {
+              "path": [
+                "productos"
+              ],
+              "host": [
+                "{{sutApi}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "b6d5b858-63ff-4e2f-bfd9-4b947a1d1509",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "const productos = pm.response.json();",
+                  "pm.test('El catálogo tiene 6 productos', () => pm.expect(productos).to.have.lengthOf(6));",
+                  "pm.test('Cada producto tiene id, title y precio', () => productos.forEach(p => { pm.expect(p).to.have.property('id'); pm.expect(p.title).to.be.a('string'); pm.expect(p.precio).to.be.a('number'); }));"
+                ],
+                "_lastExecutionId": "b8459c40-3233-4f36-bc73-b4044c0e306d"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8765",
+            "path": [
+              "sut",
+              "api",
+              "productos"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "0a7d6549-e20e-40d2-8096-9c0d43677bef",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8765",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "d4749662-2cb5-4eb3-bd91-5472669dd131",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Server",
+              "value": "TestingDashboard/1.0 Python/3.14.8"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 05:23:25 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "831"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              91,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              32,
+              34,
+              115,
+              108,
+              117,
+              103,
+              34,
+              58,
+              32,
+              34,
+              108,
+              97,
+              112,
+              116,
+              111,
+              112,
+              45,
+              112,
+              114,
+              111,
+              34,
+              44,
+              32,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              32,
+              34,
+              76,
+              97,
+              112,
+              116,
+              111,
+              112,
+              32,
+              80,
+              114,
+              111,
+              32,
+              49,
+              52,
+              34,
+              44,
+              32,
+              34,
+              112,
+              114,
+              101,
+              99,
+              105,
+              111,
+              34,
+              58,
+              32,
+              55,
+              57,
+              57,
+              46,
+              48,
+              44,
+              32,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              105,
+              97,
+              34,
+              58,
+              32,
+              34,
+              76,
+              97,
+              112,
+              116,
+              111,
+              112,
+              115,
+              34,
+              44,
+              32,
+              34,
+              117,
+              115,
+              101,
+              114,
+              73,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              32,
+              34,
+              105,
+              99,
+              111,
+              110,
+              111,
+              34,
+              58,
+              32,
+              34,
+              240,
+              159,
+              146,
+              187,
+              34,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              50,
+              44,
+              32,
+              34,
+              115,
+              108,
+              117,
+              103,
+              34,
+              58,
+              32,
+              34,
+              109,
+              111,
+              117,
+              115,
+              101,
+              45,
+              103,
+              97,
+              109,
+              101,
+              114,
+              34,
+              44,
+              32,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              32,
+              34,
+              77,
+              111,
+              117,
+              115,
+              101,
+              32,
+              71,
+              97,
+              109,
+              101,
+              114,
+              32,
+              82,
+              71,
+              66,
+              34,
+              44,
+              32,
+              34,
+              112,
+              114,
+              101,
+              99,
+              105,
+              111,
+              34,
+              58,
+              32,
+              50,
+              53,
+              46,
+              53,
+              44,
+              32,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              105,
+              97,
+              34,
+              58,
+              32,
+              34,
+              80,
+              101,
+              114,
+              105,
+              102,
+              195,
+              169,
+              114,
+              105,
+              99,
+              111,
+              115,
+              34,
+              44,
+              32,
+              34,
+              117,
+              115,
+              101,
+              114,
+              73,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              32,
+              34,
+              105,
+              99,
+              111,
+              110,
+              111,
+              34,
+              58,
+              32,
+              34,
+              240,
+              159,
+              150,
+              177,
+              239,
+              184,
+              143,
+              34,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              51,
+              44,
+              32,
+              34,
+              115,
+              108,
+              117,
+              103,
+              34,
+              58,
+              32,
+              34,
+              116,
+              101,
+              99,
+              108,
+              97,
+              100,
+              111,
+              45,
+              109,
+              101,
+              99,
+              97,
+              110,
+              105,
+              99,
+              111,
+              34,
+              44,
+              32,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              32,
+              34,
+              84,
+              101,
+              99,
+              108,
+              97,
+              100,
+              111,
+              32,
+              77,
+              101,
+              99,
+              195,
+              161,
+              110,
+              105,
+              99,
+              111,
+              34,
+              44,
+              32,
+              34,
+              112,
+              114,
+              101,
+              99,
+              105,
+              111,
+              34,
+              58,
+              32,
+              52,
+              57,
+              46,
+              57,
+              44,
+              32,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              105,
+              97,
+              34,
+              58,
+              32,
+              34,
+              80,
+              101,
+              114,
+              105,
+              102,
+              195,
+              169,
+              114,
+              105,
+              99,
+              111,
+              115,
+              34,
+              44,
+              32,
+              34,
+              117,
+              115,
+              101,
+              114,
+              73,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              32,
+              34,
+              105,
+              99,
+              111,
+              110,
+              111,
+              34,
+              58,
+              32,
+              34,
+              226,
+              140,
+              168,
+              239,
+              184,
+              143,
+              34,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              52,
+              44,
+              32,
+              34,
+              115,
+              108,
+              117,
+              103,
+              34,
+              58,
+              32,
+              34,
+              97,
+              117,
+              100,
+              105,
+              102,
+              111,
+              110,
+              111,
+              115,
+              45,
+              98,
+              116,
+              34,
+              44,
+              32,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              32,
+              34,
+              65,
+              117,
+              100,
+              195,
+              173,
+              102,
+              111,
+              110,
+              111,
+              115,
+              32,
+              66,
+              108,
+              117,
+              101,
+              116,
+              111,
+              111,
+              116,
+              104,
+              34,
+              44,
+              32,
+              34,
+              112,
+              114,
+              101,
+              99,
+              105,
+              111,
+              34,
+              58,
+              32,
+              55,
+              46,
+              57,
+              57,
+              44,
+              32,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              105,
+              97,
+              34,
+              58,
+              32,
+              34,
+              65,
+              117,
+              100,
+              105,
+              111,
+              34,
+              44,
+              32,
+              34,
+              117,
+              115,
+              101,
+              114,
+              73,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              32,
+              34,
+              105,
+              99,
+              111,
+              110,
+              111,
+              34,
+              58,
+              32,
+              34,
+              240,
+              159,
+              142,
+              167,
+              34,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              53,
+              44,
+              32,
+              34,
+              115,
+              108,
+              117,
+              103,
+              34,
+              58,
+              32,
+              34,
+              109,
+              111,
+              110,
+              105,
+              116,
+              111,
+              114,
+              45,
+              50,
+              52,
+              34,
+              44,
+              32,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              32,
+              34,
+              77,
+              111,
+              110,
+              105,
+              116,
+              111,
+              114,
+              32,
+              76,
+              69,
+              68,
+              32,
+              50,
+              52,
+              92,
+              34,
+              34,
+              44,
+              32,
+              34,
+              112,
+              114,
+              101,
+              99,
+              105,
+              111,
+              34,
+              58,
+              32,
+              49,
+              53,
+              57,
+              46,
+              48,
+              44,
+              32,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              105,
+              97,
+              34,
+              58,
+              32,
+              34,
+              80,
+              97,
+              110,
+              116,
+              97,
+              108,
+              108,
+              97,
+              115,
+              34,
+              44,
+              32,
+              34,
+              117,
+              115,
+              101,
+              114,
+              73,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              32,
+              34,
+              105,
+              99,
+              111,
+              110,
+              111,
+              34,
+              58,
+              32,
+              34,
+              240,
+              159,
+              150,
+              165,
+              239,
+              184,
+              143,
+              34,
+              125,
+              44,
+              32,
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              54,
+              44,
+              32,
+              34,
+              115,
+              108,
+              117,
+              103,
+              34,
+              58,
+              32,
+              34,
+              99,
+              101,
+              108,
+              117,
+              108,
+              97,
+              114,
+              45,
+              97,
+              110,
+              100,
+              114,
+              111,
+              105,
+              100,
+              34,
+              44,
+              32,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              32,
+              34,
+              67,
+              101,
+              108,
+              117,
+              108,
+              97,
+              114,
+              32,
+              65,
+              110,
+              100,
+              114,
+              111,
+              105,
+              100,
+              32,
+              88,
+              34,
+              44,
+              32,
+              34,
+              112,
+              114,
+              101,
+              99,
+              105,
+              111,
+              34,
+              58,
+              32,
+              50,
+              57,
+              57,
+              46,
+              48,
+              44,
+              32,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              105,
+              97,
+              34,
+              58,
+              32,
+              34,
+              67,
+              101,
+              108,
+              117,
+              108,
+              97,
+              114,
+              101,
+              115,
+              34,
+              44,
+              32,
+              34,
+              117,
+              115,
+              101,
+              114,
+              73,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              32,
+              34,
+              105,
+              99,
+              111,
+              110,
+              111,
+              34,
+              58,
+              32,
+              34,
+              240,
+              159,
+              147,
+              177,
+              34,
+              125,
+              93
+            ]
+          },
+          "cookie": [],
+          "responseTime": 23,
+          "responseSize": 831
+        },
+        "id": "84980ad7-774a-4320-80e0-0e56c60c51ea",
+        "assertions": [
+          {
+            "assertion": "Status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "El catálogo tiene 6 productos",
+            "skipped": false
+          },
+          {
+            "assertion": "Cada producto tiene id, title y precio",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "a0aba8bb-7d7c-49b1-b499-3a1d85bef9f3",
+          "length": 8,
+          "cycles": 1,
+          "position": 6,
+          "iteration": 0,
+          "httpRequestId": "d34d7570-4ef7-4b76-9ca9-096470368616"
+        },
+        "item": {
+          "id": "58180a4d-0025-4f23-9ab9-60eeb2d7aa56",
+          "name": "GET producto 1 TecnoShop",
+          "request": {
+            "url": {
+              "path": [
+                "productos",
+                "1"
+              ],
+              "host": [
+                "{{sutApi}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "8bcb9329-ba87-4067-8860-c5f3c9e92f8a",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Es Laptop Pro 14', () => pm.expect(pm.response.json().title).to.eql('Laptop Pro 14'));"
+                ],
+                "_lastExecutionId": "6fadde29-ecca-423e-8b57-ed9acf96960e"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8765",
+            "path": [
+              "sut",
+              "api",
+              "productos",
+              "1"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "f8136827-02b9-4cf2-9c7c-24077e7c68bc",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8765",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "205bb40d-4891-4aed-85bd-dee69ca19804",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Server",
+              "value": "TestingDashboard/1.0 Python/3.14.8"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 05:23:25 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "128"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              32,
+              34,
+              115,
+              108,
+              117,
+              103,
+              34,
+              58,
+              32,
+              34,
+              108,
+              97,
+              112,
+              116,
+              111,
+              112,
+              45,
+              112,
+              114,
+              111,
+              34,
+              44,
+              32,
+              34,
+              116,
+              105,
+              116,
+              108,
+              101,
+              34,
+              58,
+              32,
+              34,
+              76,
+              97,
+              112,
+              116,
+              111,
+              112,
+              32,
+              80,
+              114,
+              111,
+              32,
+              49,
+              52,
+              34,
+              44,
+              32,
+              34,
+              112,
+              114,
+              101,
+              99,
+              105,
+              111,
+              34,
+              58,
+              32,
+              55,
+              57,
+              57,
+              46,
+              48,
+              44,
+              32,
+              34,
+              99,
+              97,
+              116,
+              101,
+              103,
+              111,
+              114,
+              105,
+              97,
+              34,
+              58,
+              32,
+              34,
+              76,
+              97,
+              112,
+              116,
+              111,
+              112,
+              115,
+              34,
+              44,
+              32,
+              34,
+              117,
+              115,
+              101,
+              114,
+              73,
+              100,
+              34,
+              58,
+              32,
+              49,
+              44,
+              32,
+              34,
+              105,
+              99,
+              111,
+              110,
+              111,
+              34,
+              58,
+              32,
+              34,
+              240,
+              159,
+              146,
+              187,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 128
+        },
+        "id": "58180a4d-0025-4f23-9ab9-60eeb2d7aa56",
+        "assertions": [
+          {
+            "assertion": "Status 200",
+            "skipped": false
+          },
+          {
+            "assertion": "Es Laptop Pro 14",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "651fe58f-21e1-4f17-853b-eba01f3b9733",
+          "length": 8,
+          "cycles": 1,
+          "position": 7,
+          "iteration": 0,
+          "httpRequestId": "dfd4aa99-ad3f-4757-bf88-21dc730a0c0d"
+        },
+        "item": {
+          "id": "6fbe1fd4-55c3-44f0-97d0-933def2bf65d",
+          "name": "POST pedido TecnoShop",
+          "request": {
+            "url": {
+              "path": [
+                "pedidos"
+              ],
+              "host": [
+                "{{sutApi}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\"producto\":\"laptop-pro\",\"cantidad\":1}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "id": "f66821cf-505c-421e-8509-1f90d5324317",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status 201 Created', () => pm.response.to.have.status(201));",
+                  "pm.test('Devuelve id y estado registrado', () => { const b = pm.response.json(); pm.expect(b).to.have.property('id'); pm.expect(b.estado).to.eql('registrado'); });"
+                ],
+                "_lastExecutionId": "35e08522-ff79-4660-8d0b-4a7a76cf44d2"
+              }
+            }
+          ]
+        },
+        "request": {
+          "url": {
+            "protocol": "http",
+            "port": "8765",
+            "path": [
+              "sut",
+              "api",
+              "pedidos"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Accept",
+              "value": "*/*",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "549f4edd-b780-4553-b57c-e5aeca7e6e91",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8765",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "38",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\"producto\":\"laptop-pro\",\"cantidad\":1}"
+          }
+        },
+        "response": {
+          "id": "582bea27-d67a-4c06-b691-5d00115af456",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            {
+              "key": "Server",
+              "value": "TestingDashboard/1.0 Python/3.14.8"
+            },
+            {
+              "key": "Date",
+              "value": "Wed, 23 Dec 2026 05:23:25 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json; charset=utf-8"
+            },
+            {
+              "key": "Content-Length",
+              "value": "47"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-store"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              105,
+              100,
+              34,
+              58,
+              32,
+              49,
+              52,
+              44,
+              32,
+              34,
+              105,
+              116,
+              101,
+              109,
+              115,
+              34,
+              58,
+              32,
+              123,
+              125,
+              44,
+              32,
+              34,
+              101,
+              115,
+              116,
+              97,
+              100,
+              111,
+              34,
+              58,
+              32,
+              34,
+              114,
+              101,
+              103,
+              105,
+              115,
+              116,
+              114,
+              97,
+              100,
+              111,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 6,
+          "responseSize": 47
+        },
+        "id": "6fbe1fd4-55c3-44f0-97d0-933def2bf65d",
+        "assertions": [
+          {
+            "assertion": "Status 201 Created",
+            "skipped": false
+          },
+          {
+            "assertion": "Devuelve id y estado registrado",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 1888
+    },
+    "failures": [],
+    "error": null
+  }
+}
