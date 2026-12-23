@@ -1,0 +1,12 @@
+﻿{
+  "name": "tecnoshop-pruebas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automatización de pruebas de API de TecnoShop / JSONPlaceholder con Newman (semanas 5-6).",
+  "scripts": {
+    "test:api": "newman run postman/API-Posts.postman_collection.json -r cli,html --reporter-html-export postman/reporte-api.html"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1"
+  }
+}
